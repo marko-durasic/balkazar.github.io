@@ -304,6 +304,9 @@ footer .logo { flex-wrap: wrap; }
 .booking-contact a, .epk-contact a { text-decoration: underline; text-underline-offset: .2em; }
 .direct-links a { overflow-wrap: anywhere; }
 .epk-brand { width: min(30vw, 320px); height: auto; float: right; margin: 0 0 2rem 2.5rem; }
+.epk-booking-photo { margin: 1.5rem 0; break-inside: avoid; }
+.epk-booking-photo img { width: 100%; height: auto; }
+.epk-booking-photo figcaption { margin-top: .6rem; color: var(--muted); }
 .epk-hero::after { content: ""; display: table; clear: both; }
 .epk-contact { margin-top: 1.5rem; overflow-wrap: anywhere; }
 .download-card.logo-download img { height: auto; aspect-ratio: 1; object-fit: contain; }
