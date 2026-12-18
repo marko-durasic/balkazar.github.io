@@ -257,7 +257,10 @@ def check_event_lifecycle(now):
                               if event.get("endDate") else None,
                               phase)
                 detail_url = SITE.rstrip("/") + target
-                if canonical_target(detail_url, event.get("url", "")) != target:
+                record_url = event.get("url")
+                if (not isinstance(record_url, str) or not record_url.strip() or
+                        record_url.strip().startswith(("#", "?")) or
+                        canonical_target(detail_url, record_url) != target):
                     problems.append(label + ": MusicEvent URL differs from archive URL")
                 if phase == "past" and any(calendar_cta(h) for h in doc.links):
                     problems.append(label + ": expired calendar CTA")
