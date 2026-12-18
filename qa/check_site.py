@@ -211,6 +211,17 @@ def event_lifecycle_selftest():
              '<a href="gig/">Read</a></article>')
     if doc.cards != [{"past": True, "links": ["gig/", "gig/"]}]:
         raise AssertionError("event card parsing regression")
+    for prefix in ("", "zh/"):
+        target = "/" + prefix + "events/2030-01-01-test/"
+        detail_url = SITE.rstrip("/") + target
+        index_url = SITE + prefix + "events/"
+        for href in ("./", "index.html", target, detail_url):
+            if canonical_target(detail_url, href) != target:
+                raise AssertionError("document-relative MusicEvent URL regression")
+        if canonical_target(index_url, "2030-01-01-test/") != target:
+            raise AssertionError("index-relative event card URL regression")
+        if canonical_target(detail_url, "../") == target:
+            raise AssertionError("incorrect MusicEvent URL accepted")
     print("PASS: event lifecycle boundary and parser self-tests")
 
 def check_event_lifecycle(now):
@@ -245,7 +256,8 @@ def check_event_lifecycle(now):
                               aware_timestamp(event["endDate"])
                               if event.get("endDate") else None,
                               phase)
-                if canonical_target(index_url, event.get("url", "")) != target:
+                detail_url = SITE.rstrip("/") + target
+                if canonical_target(detail_url, event.get("url", "")) != target:
                     problems.append(label + ": MusicEvent URL differs from archive URL")
                 if phase == "past" and any(calendar_cta(h) for h in doc.links):
                     problems.append(label + ": expired calendar CTA")
